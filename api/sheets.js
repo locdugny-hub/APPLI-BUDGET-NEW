@@ -6,7 +6,7 @@ module.exports = async function handler(req, res) {
     const auth = String(req.headers.authorization || '');
     const deviceToken = auth.startsWith('Bearer ') ? auth.slice(7) : '';
     const device = verifyDeviceToken(deviceToken);
-    if (!device) return res.status(401).json({ error: 'Device not paired' });
+    if (!device || device.kind === 'pair') return res.status(401).json({ error: 'Device not paired' });
 
     const { spreadsheetId } = config();
     const input = req.body || {};
